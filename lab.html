@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤峡邮路 · 逐帧观察台</title>
+<style>
+body{margin:0;min-height:100svh;color:#17283d;background:#ede5d1;display:grid;align-content:center;justify-items:center;font-family:system-ui,"PingFang SC",sans-serif}main{width:min(960px,100%)}
+</style>
+<main>
+<!-- OBSERVATORY -->
+<style>
+.lab,.lab *{box-sizing:border-box}.lab{--ink:#1c2940;--foam:#ffefc3;--aqua:#96e0c7;--paper:#fff8e5;isolation:isolate;color:var(--paper);font:600 14px/1.4 system-ui,"PingFang SC",sans-serif;background:var(--ink);margin:0;overflow:hidden;border:0;width:100%;position:relative;box-shadow:0 5px 0 #10182623}
+.lab canvas{display:block;aspect-ratio:320/152;width:100%;height:auto;image-rendering:pixelated;background:#483858}.lab canvas.mono{filter:grayscale(1)}.lab fieldset{padding:0;margin:0;min-width:0;border:0}.lab .tools,.lab .seq,.lab .group{display:flex;align-items:center;gap:8px}.lab .tools{padding:14px 16px 6px;justify-content:space-between;flex-wrap:wrap}.lab .seq{gap:14px;padding:8px 16px 16px}.lab .group{gap:7px}.lab .seq output,.lab .readout{font:700 13px/1.45 ui-monospace,monospace;letter-spacing:.03em;color:var(--aqua);white-space:nowrap}.lab .seq input{flex:1;accent-color:var(--aqua);min-width:0;cursor:ew-resize;margin:0;height:26px}.lab .seq span{color:var(--foam);min-width:4em;font-size:13px;white-space:nowrap}.lab button{--face:#fff0c5;--shine:#fffbe5;--base:#ca9057;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;color:var(--ink);line-height:1.2;font-family:inherit;font-size:14px;font-weight:750;cursor:pointer;min-height:42px;min-width:44px;white-space:nowrap;padding:4px 15px 7px;background:none;touch-action:manipulation}
+.lab button::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));background:var(--face);box-shadow:inset 0 3px var(--shine),inset 0 -5px var(--base)}
+.lab button[aria-pressed=true]{--face:#99e3cb;--shine:#d6ffe5;--base:#47877d}.lab button[aria-pressed=true]::after{content:"";position:absolute;width:2px;height:2px;background:var(--ink);bottom:9px;right:7px;box-shadow:-2px -2px var(--ink),2px -2px var(--ink),4px -4px var(--ink)}.lab button.send{--face:#ffc44d;--shine:#ffe997;--base:#db6f30}.lab button:enabled:hover{filter:brightness(1.05)}.lab button:enabled:active{transform:translateY(2px)}.lab button:enabled:active::before{box-shadow:inset 0 2px var(--shine),inset 0 -2px var(--base)}.lab button:focus-visible,.lab input:focus-visible{outline:2px solid #97ffec;outline-offset:2px}.lab button:disabled{filter:grayscale(.7);color:#575468;cursor:default}.lab svg{width:18px;height:18px;fill:currentColor;shape-rendering:crispEdges;flex:none}.lab .error{color:#ffcc83;padding:8px}.lab [hidden]{display:none}
+@media(max-width:620px){.lab .tools{padding:10px 10px 2px;gap:7px}.lab .seq{padding:4px 10px 9px;gap:8px}.lab .seq span,.lab .readout,.lab .seq output{font-size:12px}.lab button{font-size:13px;padding:3px 10px 6px;gap:4px;min-height:42px}.lab .group{gap:5px}.lab .tools .group{justify-content:space-between}.lab .tools{justify-content:center}.lab .seq output{font-size:11px}.lab svg{width:16px;height:16px}}
+</style>
+<section class="lab" aria-label="赤峡邮路动画观察台">
+ <canvas width="320" height="152" role="img" aria-label="青绿的独轮邮差在峡谷中举着信件，远处是红顶邮局。"></canvas>
+ <div class="error" role="alert" hidden></div>
+ <div class="tools">
+  <div class="group">
+   <button type="button" data-cmd="send" class="send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3h16v10H0z"/><path fill="#fff4ce" d="M1 5h14v7H1z"/><path d="M1 5h2v1h2v1h2v1h2V7h2V6h2V5h2v2h-2v1h-2v1H9v1H7V9H5V8H3V7H1z"/><path fill="#cb4036" d="M7 8h3v3H7z"/></svg>递信</button>
+   <button type="button" data-cmd="play">暂停</button>
+   <button type="button" data-cmd="next">下一帧</button>
+  </div>
+  <div class="group">
+   <button type="button" data-cmd="night" aria-pressed="false">夜色</button>
+   <button type="button" data-cmd="mono" aria-pressed="false">灰阶</button>
+   <button type="button" data-cmd="sil" aria-pressed="false">剪影</button>
+  </div>
+ </div>
+ <div class="seq">
+  <span data-pose>待机</span>
+  <input type="range" min="0" max="31" value="0" step="1" aria-label="定位动画帧，操作时暂停播放">
+  <output>00 / 31</output>
+ </div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const $ = sel => root.querySelector(sel), button = cmd => $(`[data-cmd="${cmd}"]`);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d'), seek = $('input');
+  const cell = document.createElement('canvas'); cell.width = 96; cell.height = 88;
+  const pen = cell.getContext('2d'); ctx.imageSmoothingEnabled = pen.imageSmoothingEnabled = false;
+  const urls = ['img/land-day.png','img/land-night.png','img/courier-day.png','img/courier-night.png'];
+  const images = urls.map(url => {const im = new Image(); im.src=url; return im});
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, play = !reduced.matches, night = false, silhouette = false, start = 0, ready = false;
+  const pose = f => f === 14 ? '眨眼' : f < 24 ? '待机' : f < 26 ? '预备' : f < 28 ? '送出' : f === 28 ? '伸到最远' : '收回';
+  function paint() {
+    if (!ready) return;
+    const phase = +night;
+    if (silhouette) {ctx.fillStyle='#f7e9c5';ctx.fillRect(0,0,320,152)}
+    else ctx.drawImage(images[phase],0,0);
+    pen.clearRect(0,0,96,88);
+    pen.drawImage(images[2+phase], (frame%8)*96, Math.floor(frame/8)*88, 96,88,0,0,96,88);
+    if (silhouette) {
+      pen.save();pen.globalCompositeOperation='source-in';pen.fillStyle='#211e38';pen.fillRect(0,0,96,88);pen.restore();
+      ctx.fillStyle='#b07962';ctx.fillRect(0,118,320,1);
+    }
+    ctx.drawImage(cell,41,34);
+    seek.value = String(frame); $('output').textContent = `${String(frame).padStart(2,'0')} / 31`;
+    $('[data-pose]').textContent = pose(frame);button('play').textContent = play?'暂停':'播放';
+    button('send').disabled = play && frame >= 24;
+  }
+  function step(auto) {
+    if (!auto) {frame=(frame+1)%32;return}
+    if (frame===23 || frame===31) {if (frame===31 && reduced.matches) play=false;frame=0}
+    else frame++;
+  }
+  function tick(ms) {
+    if (play && ready && !document.hidden) {
+      const hold = frame<24 ? 1000/8 : 1000/12;
+      if (ms-start>=hold) {start=ms-(ms-start-hold)%hold;step(true);paint()}
+    }
+    requestAnimationFrame(tick);
+  }
+  seek.oninput = () => {play=false;frame=Number(seek.value);paint()};
+  root.addEventListener('click', e => {
+    const el = e.target.closest('button'); if (!el || el.disabled || !ready) return;
+    switch (el.dataset.cmd) {
+      case 'play':play=!play;start=performance.now();break;
+      case 'next':play=false;step(false);break;
+      case 'send':frame=24;play=true;start=performance.now();break;
+      case 'night':night=!night;el.setAttribute('aria-pressed',String(night));break;
+      case 'mono':el.setAttribute('aria-pressed',String(canvas.classList.toggle('mono')));break;
+      case 'sil':silhouette=!silhouette;el.setAttribute('aria-pressed',String(silhouette));break;
+    }
+    paint();
+  });
+  document.addEventListener('visibilitychange',()=>{start=performance.now()});
+  reduced.addEventListener('change',()=>{if(reduced.matches){play=false;paint()}});
+  Promise.all(images.map(im=>im.decode())).then(()=>{
+    ready=true; start=performance.now();paint();requestAnimationFrame(tick);
+  }).catch(()=>{const error=$('.error');error.hidden=false;error.textContent='未能读取图集。请把 img 目录与 lab.html 放在一起，或重新运行 draw.py。'});
+})();
+</script>
+<!-- /OBSERVATORY -->
+</main>
+</html>
